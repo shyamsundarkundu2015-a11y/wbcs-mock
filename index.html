@@ -2702,7 +2702,7 @@ const EXAM_ICO = { WBCS: "🏛️", "WBP Constable": "🚓", "KP Constable": "�
 const STAGE_PAL = { Prelims: ["#0c4a6e", "#0284c7", "#0e7490"], Mains: ["#7c2d12", "#db2777", "#6d28d9"] };
 function mockStage(m) { if (m.stage) return m.stage; return /prelim/i.test(m.exam || "") ? "Prelims" : /main/i.test(m.exam || "") ? "Mains" : "Other"; }
 function mockGroup(m) { if (m.group) return m.group; return String(m.exam || "Other").replace(/\s*(preliminary|prelims?|mains?)\s*$/i, "").trim() || "Other"; }
-/* "month" থাকলে mock টা WBCS folder-এর বাইরে Month folder-এ যায়। "month": 1, 2, 3 ... | "week": 1-5 = সেই সপ্তাহের mock, 0 = সেই মাসের Full Mock */
+/* "month" থাকলে mock টা WBCS → Monthly folder-এর Month folder-এ যায়। "month": 1, 2, 3 ... | "week": 1-5 = সেই সপ্তাহের mock, 0 = সেই মাসের Full Mock */
 function mockMonth(m) { return Number(m.month) || 0; }
 function mockWeek(m) { return Number(m.week) || 0; }
 const ORD = ["", "First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth", "Eleventh", "Twelfth"];
@@ -3302,8 +3302,10 @@ function renderMockLibrary() {
   const stagesAll = STAGES.concat([...new Set(MOCKS.map(mockStage))].filter((s) => !STAGES.includes(s)));
   if (libExam && !examsAll.includes(libExam)) libExam = null;
   if (!libExam) libStage = null;
-  if (libStage && !stagesAll.includes(libStage)) libStage = null;
+  if (libStage && libStage !== "Monthly" && !stagesAll.includes(libStage)) libStage = null;
+  if (libStage !== "Monthly") libMonth = null;
   if (!libMonth) libWeek = null;
+  const monthIdx = MOCKS.map((m, i) => i).filter((i) => mockMonth(MOCKS[i]));
   const idxOf = (g, s) => MOCKS.map((m, i) => i).filter((i) => !mockMonth(MOCKS[i]) && mockGroup(MOCKS[i]) === g && (s == null || mockStage(MOCKS[i]) === s));
   const stat = (idxs) => ({ n: idxs.length, q: idxs.reduce((a, i) => a + mockCount(MOCKS[i]), 0), done: idxs.filter((i) => recs[i]).length });
   const crumb = document.getElementById("lib-crumb"), fbox = document.getElementById("lib-filters"), grid = document.getElementById("mock-grid"), ttl = document.getElementById("lib-title");
@@ -3330,24 +3332,31 @@ function renderMockLibrary() {
     crumb.innerHTML = "";
     html = examsAll.map((g, k) => {
       const pills = stagesAll.map((s) => `<span class="mk-sec">${STAGE_ICO[s] || "📚"} ${libEsc(s)} ${idxOf(g, s).length}</span>`).join("");
-      return navCard("e", g, LIB_PAL[k % LIB_PAL.length], EXAM_ICO[g] || "📋", g, stat(idxOf(g)), pills, k);
+      const mp = g === "WBCS" ? `<span class="mk-sec">🗓️ Monthly ${monthIdx.length}</span>` : "";
+      return navCard("e", g, LIB_PAL[k % LIB_PAL.length], EXAM_ICO[g] || "📋", g, stat(g === "WBCS" ? idxOf(g).concat(monthIdx) : idxOf(g)), pills + mp, k);
     }).join("");
-    const last = Math.max(2, ...MOCKS.map(mockMonth));
-    html += Array.from({ length: last }, (_, k) => navCard("m", k + 1, LIB_PAL[(k + 1) % LIB_PAL.length], "🗓️", monthName(k + 1), stat(MOCKS.map((m, i) => i).filter((i) => mockMonth(MOCKS[i]) === k + 1)), "", k + examsAll.length)).join("");
     grid.classList.add("nav-grid");
   } else if (libExam && !libStage) {
     // ---- Level 2: Stage cards (Prelims / Mains)
     ttl.textContent = `${libExam} — কোন Stage? 🧭`;
     crumb.innerHTML = `<button type="button" class="lib-back" data-back="1">← সব Exam</button><span class="lib-trail">${EXAM_ICO[libExam] || "📋"} ${libEsc(libExam)}</span>`;
     html = stagesAll.map((s, k) => navCard("s", s, STAGE_PAL[s] || LIB_PAL[(k + 2) % LIB_PAL.length], STAGE_ICO[s] || "📚", s, stat(idxOf(libExam, s)), "", k, `${libEsc(libExam)} ${libEsc(s)}-এর Mock শীঘ্রই যোগ হবে`)).join("");
+    if (libExam === "WBCS") html += navCard("s", "Monthly", LIB_PAL[2 % LIB_PAL.length], "🗓️", "Monthly", stat(monthIdx), "", stagesAll.length, "Monthly Mock শীঘ্রই যোগ হবে");
+    grid.classList.add("nav-grid");
+  } else if (libStage === "Monthly" && !libMonth) {
+    // ---- Level 3: Month folders inside WBCS → Monthly
+    ttl.textContent = "Monthly Mock — কোন মাস? 🗓️";
+    crumb.innerHTML = `<button type="button" class="lib-back" data-back="1">← WBCS</button><span class="lib-trail">🏛️ WBCS <i>›</i> Monthly</span>`;
+    const last = Math.max(2, ...MOCKS.map(mockMonth));
+    html = Array.from({ length: last }, (_, k) => navCard("m", k + 1, LIB_PAL[(k + 1) % LIB_PAL.length], "🗓️", monthName(k + 1), stat(monthIdx.filter((i) => mockMonth(MOCKS[i]) === k + 1)), "", k)).join("");
     grid.classList.add("nav-grid");
   } else if (libMonth && libWeek === null) {
     // ---- Level 4: Week folders + Full Mock folder of that month
     ttl.textContent = `${monthName(libMonth)} 📂`;
-    crumb.innerHTML = `<button type="button" class="lib-back" data-back="1">← সব Folder</button><span class="lib-trail">🗓️ ${monthName(libMonth)}</span>`;
+    crumb.innerHTML = `<button type="button" class="lib-back" data-back="1">← Monthly</button><span class="lib-trail">🗓️ ${monthName(libMonth)}</span>`;
     const inMonth = MOCKS.map((m, i) => i).filter((i) => mockMonth(MOCKS[i]) === libMonth);
     const weeks = Math.max(4, ...inMonth.map((i) => mockWeek(MOCKS[i])));
-    const folders = Array.from({ length: weeks }, (_, k) => k + 1).concat(0);
+    const folders = Array.from({ length: weeks }, (_, k) => k + 1).filter((w) => w !== 4).concat(0); // Fourth Week folder বাদ
     html = folders.map((w, k) => navCard("w", w, LIB_PAL[k % LIB_PAL.length], w ? "📅" : "🏆", weekName(w), stat(inMonth.filter((i) => mockWeek(MOCKS[i]) === w)), "", k)).join("");
     grid.classList.add("nav-grid");
   } else {
