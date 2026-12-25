@@ -2403,15 +2403,6 @@ body.pro-light .sel-rules b{color:#be185d}
 @media(max-width:560px){.sel-hero{padding:16px 16px 20px;border-radius:20px}.sel-grid{grid-template-columns:1fr}.sel-hero-score{width:100%}.sc-mix{padding:20px 18px 16px}}
 @media(prefers-reduced-motion:reduce){.sel-hero,.sc-ico,.sc-mix{animation:none!important}.sel-card{animation:none!important;opacity:1!important;transform:none!important}.sel-card::before{display:none}.sd-bar i{transition:none!important}}
 </style>
-<style id="book-math-css">
-.bk-f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:2px 3px;line-height:1.35}
-.bk-f>span{padding:0 4px}.bk-f>.bk-d{border-top:1.5px solid currentColor}
-.bk-s{display:inline-flex;align-items:stretch;vertical-align:middle;line-height:1.3;margin:0 2px;white-space:nowrap}
-.bk-s>svg{width:.65em;height:auto;align-self:stretch;flex:none;overflow:visible}
-.bk-s>svg path{fill:none;stroke:currentColor;stroke-width:1.5px;vector-effect:non-scaling-stroke}
-.bk-s>sup{align-self:flex-start;margin-right:-.3em;font-size:.6em}
-.bk-r{border-top:1.5px solid currentColor;padding:1px 3px 0}
-</style>
 </head>
 <body>
 <div class="app-container">
@@ -2467,63 +2458,34 @@ body.pro-light .sel-rules b{color:#be185d}
       <label class="timer-switch" for="timer-on"><input type="checkbox" id="timer-on" checked><span class="ts-track"><i></i></span><span class="ts-text" id="ts-text">⏱ Timer ON</span></label>
     </div>
     <div class="sel-grid">
-      <button type="button" id="btn-level-english" class="sel-card sc-english" style="--d:0" onclick="startQuiz('english')">
-        <span class="sc-top"><span class="sc-ico">📖</span><span id="best-english" class="sc-best"></span></span>
+      <button type="button" id="btn-level-gk" class="sel-card sc-gk" style="--d:0" onclick="startQuiz('gk')">
+        <span class="sc-top"><span class="sc-ico">🌏</span><span id="best-gk" class="sc-best"></span></span>
+        <span class="sc-name lc-name">GK</span>
+        <span class="sc-line"><span id="count-gk" class="sc-count">—</span><span id="time-gk" class="sc-time">—</span></span>
+        <span id="diff-gk" class="sc-diff"></span>
+        <span class="sc-go">Start Test →</span>
+      </button>
+      <button type="button" id="btn-level-math" class="sel-card sc-math" style="--d:1" onclick="startQuiz('math')">
+        <span class="sc-top"><span class="sc-ico">📐</span><span id="best-math" class="sc-best"></span></span>
+        <span class="sc-name lc-name">Math</span>
+        <span class="sc-line"><span id="count-math" class="sc-count">—</span><span id="time-math" class="sc-time">—</span></span>
+        <span id="diff-math" class="sc-diff"></span>
+        <span class="sc-go">Start Test →</span>
+      </button>
+      <button type="button" id="btn-level-reasoning" class="sel-card sc-reasoning" style="--d:2" onclick="startQuiz('reasoning')">
+        <span class="sc-top"><span class="sc-ico">🧩</span><span id="best-reasoning" class="sc-best"></span></span>
+        <span class="sc-name lc-name">Reasoning</span>
+        <span class="sc-line"><span id="count-reasoning" class="sc-count">—</span><span id="time-reasoning" class="sc-time">—</span></span>
+        <span id="diff-reasoning" class="sc-diff"></span>
+        <span class="sc-go">Start Test →</span>
+      </button>
+      <button type="button" id="btn-level-english" class="sel-card sc-english" style="--d:3" onclick="startQuiz('english')">
+        <span class="sc-top"><span class="sc-ico">🔤</span><span id="best-english" class="sc-best"></span></span>
         <span class="sc-name lc-name">English</span>
         <span class="sc-line"><span id="count-english" class="sc-count">—</span><span id="time-english" class="sc-time">—</span></span>
         <span id="diff-english" class="sc-diff"></span>
         <span class="sc-go">Start Test →</span>
       </button>
-      <button type="button" id="btn-level-science" class="sel-card sc-math" style="--d:1" onclick="startQuiz('science')">
-        <span class="sc-top"><span class="sc-ico">🔬</span><span id="best-science" class="sc-best"></span></span>
-        <span class="sc-name lc-name">General Science</span>
-        <span class="sc-line"><span id="count-science" class="sc-count">—</span><span id="time-science" class="sc-time">—</span></span>
-        <span id="diff-science" class="sc-diff"></span>
-        <span class="sc-go">Start Test →</span>
-      </button>
-      <button type="button" id="btn-level-current" class="sel-card sc-reasoning" style="--d:2" onclick="startQuiz('current')">
-        <span class="sc-top"><span class="sc-ico">📰</span><span id="best-current" class="sc-best"></span></span>
-        <span class="sc-name lc-name">Current Affairs</span>
-        <span class="sc-line"><span id="count-current" class="sc-count">—</span><span id="time-current" class="sc-time">—</span></span>
-        <span id="diff-current" class="sc-diff"></span>
-        <span class="sc-go">Start Test →</span>
-      </button>
-      <button type="button" id="btn-level-history" class="sel-card sc-english" style="--d:3" onclick="startQuiz('history')">
-        <span class="sc-top"><span class="sc-ico">🏛️</span><span id="best-history" class="sc-best"></span></span>
-        <span class="sc-name lc-name">History</span>
-        <span class="sc-line"><span id="count-history" class="sc-count">—</span><span id="time-history" class="sc-time">—</span></span>
-        <span id="diff-history" class="sc-diff"></span>
-        <span class="sc-go">Start Test →</span>
-      </button>
-      <button type="button" id="btn-level-geography" class="sel-card sc-geography" style="--d:4" onclick="startQuiz('geography')">
-        <span class="sc-top"><span class="sc-ico">🌏</span><span id="best-geography" class="sc-best"></span></span>
-        <span class="sc-name lc-name">Geography</span>
-        <span class="sc-line"><span id="count-geography" class="sc-count">—</span><span id="time-geography" class="sc-time">—</span></span>
-        <span id="diff-geography" class="sc-diff"></span>
-        <span class="sc-go">Start Test →</span>
-      </button>
-      <button type="button" id="btn-level-polity" class="sel-card sc-math" style="--d:5" onclick="startQuiz('polity')">
-        <span class="sc-top"><span class="sc-ico">⚖️</span><span id="best-polity" class="sc-best"></span></span>
-        <span class="sc-name lc-name">Polity & Economy</span>
-        <span class="sc-line"><span id="count-polity" class="sc-count">—</span><span id="time-polity" class="sc-time">—</span></span>
-        <span id="diff-polity" class="sc-diff"></span>
-        <span class="sc-go">Start Test →</span>
-      </button>
-      <button type="button" id="btn-level-national" class="sel-card sc-reasoning" style="--d:6" onclick="startQuiz('national')">
-        <span class="sc-top"><span class="sc-ico">🇮🇳</span><span id="best-national" class="sc-best"></span></span>
-        <span class="sc-name lc-name">National Movement</span>
-        <span class="sc-line"><span id="count-national" class="sc-count">—</span><span id="time-national" class="sc-time">—</span></span>
-        <span id="diff-national" class="sc-diff"></span>
-        <span class="sc-go">Start Test →</span>
-      </button>
-      <button type="button" id="btn-level-mental" class="sel-card sc-english" style="--d:7" onclick="startQuiz('mental')">
-        <span class="sc-top"><span class="sc-ico">🧠</span><span id="best-mental" class="sc-best"></span></span>
-        <span class="sc-name lc-name">Mental Ability</span>
-        <span class="sc-line"><span id="count-mental" class="sc-count">—</span><span id="time-mental" class="sc-time">—</span></span>
-        <span id="diff-mental" class="sc-diff"></span>
-        <span class="sc-go">Start Test →</span>
-      </button>
-      
       <button type="button" id="btn-level-easy" class="sel-card sc-easy" style="--d:4" onclick="startQuiz('easy')">
         <span class="sc-top"><span class="sc-ico">🟢</span><span id="best-easy" class="sc-best"></span></span>
         <span class="sc-name lc-name">Easy</span>
@@ -2610,8 +2572,6 @@ body.pro-light .sel-rules b{color:#be185d}
 
       <div id="options-container" class="options-list"></div>
 
-      <button type="button" id="bn-toggle-btn" onclick="toggleBengaliTranslation()" style="margin:12px 0;padding:9px 18px;border:1px solid #6366f1;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer">🌐 বাংলা</button>
-
       <div id="feedback-box" class="feedback-banner hidden"></div>
 
       <div class="exp-toggle-row">
@@ -2619,7 +2579,7 @@ body.pro-light .sel-rules b{color:#be185d}
       </div>
 
       <div id="explanation-box" class="explanation-box hidden">
-        <div class="exp-block-title">ব্যাখ্যা / Explanation</div>
+        <div class="exp-block-title">বাংলা ব্যাখ্যা</div>
         <div id="exp-bn-text" class="exp-bn"></div>
       </div>
 
@@ -2655,110 +2615,52 @@ body.pro-light .sel-rules b{color:#be185d}
   </section>
 </div>
 
-<script src="data/list.js"></script>
+<script src="data/index.js"></script>
 <script>
-/* প্রশ্ন আছে data/ ফোল্ডারে, ছবি images/ ফোল্ডারে। নতুন mock যোগ করার নিয়ম data/list.js-এর উপরে লেখা আছে। */
-const MOCKS = MOCK_LIST.map((meta) => {
-  const m = Object.assign({ questions: {} }, meta);
-  // প্রশ্ন লোড না হওয়া পর্যন্ত শুধু সংখ্যা আর বিষয়ের নাম রাখা থাকে
-  Object.entries(meta.sections).forEach(([k, [n, subject]]) => { m.questions[k] = Array.from({ length: n }, () => ({ subject })); });
-  return m;
-});
+/* ===== MOCK LIBRARY GUIDE =====
+ * All mocks live in the MOCKS array below. Each entry is one complete paper (Mock 1, Mock 2, Mock 3 ...).
+ * To add a new mock: copy a whole { ... } block, paste it after the last one (comma between blocks), change id/title and the questions.
+ * With 2 or more mocks the page opens on a "Mock Test Library" screen; with exactly 1 it opens straight into that mock.
+ * Per mock: id (unique, e.g. "mock4"), title, exam, subject, chapter, mode ("section" = Full-Length with GK/Math/Reasoning/English + Full Mock,
+ *   "level" = Sectional/Chapter-wise with Easy/Medium/Hard/Mix + "scope" text), optional badge, questions {gk, math, reasoning, english} (or {easy, medium, hard} in level mode).
+ * Exam/Stage: প্রতিটা mock-এ "group" (যেমন "KP Constable") আর "stage" ("Prelims" বা "Mains") দিলে mock সেই Exam→Stage বিভাগে দেখাবে।
+ * Per question: id, no, subject (GK | Math | Reasoning | English), type (topic name), diff (Easy | Medium | Hard),
+ *   q (HTML ok), img ("" or <img ...> HTML), options {A,B,C,D}, ans ("A".."D"), exp (Bengali explanation, HTML ok).
+ * Timer = questions x 60/85 minutes. Marking: +1 correct, -0.25 wrong.
+ */
+const MOCKS = window.MOCK_INDEX.map((m) => Object.assign({}, m, {
+  questions: Object.fromEntries(Object.entries(m.counts).map(([k, n]) => [k, Array(n).fill(null)]))
+}));
+let mockLoading = false;
+function loadMock(i) {
+  if (mockLoading) return;
+  mockLoading = true;
+  document.body.style.cursor = "wait";
+  const id = MOCKS[i].id, tag = document.createElement("script");
+  const done = () => { mockLoading = false; document.body.style.cursor = ""; tag.remove(); };
+  const fail = () => { done(); alert("Mock লোড হলো না। আবার চেষ্টা করো।"); };
+  tag.src = "data/" + id + ".js";
+  tag.onload = () => {
+    const q = window.MOCK_Q && window.MOCK_Q[id];
+    if (!q) return fail();
+    MOCKS[i].questions = q; MOCKS[i].loaded = true; done(); selectMock(i);
+  };
+  tag.onerror = fail;
+  document.head.appendChild(tag);
+}
 /* ===== EXAM STRUCTURE =====
  * Library এই ক্রমে Exam → Stage (Prelims / Mains) → Mock সাজায়।
  * নতুন Exam যোগ করতে EXAM_ORDER-এ নাম লেখো, আর সেই exam-এর mock-এ "group": "<ওই নাম>", "stage": "Prelims" বা "Mains" দাও।
  */
-const EXAM_ORDER = ["WBCS"];
+const EXAM_ORDER = ["WBP Constable", "KP Constable", "WBP Sergeant", "KP Sergeant"];
 const STAGES = ["Prelims", "Mains"];
 const STAGE_ICO = { Prelims: "📝", Mains: "🎯" };
-const EXAM_ICO = { WBCS: "🏛️" };
+const EXAM_ICO = { "WBP Constable": "🚓", "KP Constable": "👮", "WBP Sergeant": "🎖️", "KP Sergeant": "🛡️" };
 const STAGE_PAL = { Prelims: ["#0c4a6e", "#0284c7", "#0e7490"], Mains: ["#7c2d12", "#db2777", "#6d28d9"] };
 function mockStage(m) { if (m.stage) return m.stage; return /prelim/i.test(m.exam || "") ? "Prelims" : /main/i.test(m.exam || "") ? "Mains" : "Other"; }
 function mockGroup(m) { if (m.group) return m.group; return String(m.exam || "Other").replace(/\s*(preliminary|prelims?|mains?)\s*$/i, "").trim() || "Other"; }
-/* "month" থাকলে mock টা WBCS folder-এর বাইরে Month folder-এ যায়। "month": 1, 2, 3 ... | "week": 1-5 = সেই সপ্তাহের mock, 0 = সেই মাসের Full Mock */
-function mockMonth(m) { return Number(m.month) || 0; }
-function mockWeek(m) { return Number(m.week) || 0; }
-const ORD = ["", "First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth", "Eleventh", "Twelfth"];
-function monthName(n) { return `${ORD[n] || n + "th"} Month Mock`; }
-function weekName(n) { return n ? `${ORD[n] || n + "th"} Week Mock` : "Full Mock"; }
-function mockPath(m) { return !mockMonth(m) ? "" : `M${mockMonth(m)} ${mockWeek(m) ? "W" + mockWeek(m) : "Full"}`; }
-function mockNo(m) { const g = mockGroup(m), s = mockStage(m); return MOCKS.filter((x) => mockGroup(x) === g && mockStage(x) === s && mockMonth(x) === mockMonth(m) && mockWeek(x) === mockWeek(m)).indexOf(m) + 1; }
+function mockNo(m) { const g = mockGroup(m), s = mockStage(m); return MOCKS.filter((x) => mockGroup(x) === g && mockStage(x) === s).indexOf(m) + 1; }
 /* ===== NEW MOCKS HERE ===== */
-
-
-/* ===== Language: every question reads in the chosen language ===== */
-let LANG = "en";
-/* ===== Book format: Mental Ability-র ভগ্নাংশ, √, ঘাত বইয়ের মতো; বাংলাতেও সংখ্যা 0-9 ===== */
-const enDigits = (t) => t.replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d));
-function bookMath(text) {
-  return text.split(/(<\/?[a-zA-Z][^>]*>|\$[^$]*\$)/).map((part, i) => (i % 2 ? part : bookPart(part))).join("")
-    .replace(/<br>\s*(?=[=∴⇒])/g, "<br>\u2003\u2003");
-}
-function bookPart(s) {
-  const keep = [];
-  const hold = (h) => "\u0001" + (keep.push(h) - 1) + "\u0002";
-  const bare = (x) => (/^[(\[].*[)\]]$/.test(x) ? x.slice(1, -1) : x);
-  const frac = (n, d) => hold(`<span class="bk-f"><span>${bare(n)}</span><span class="bk-d">${bare(d)}</span></span>`);
-  const NUM = "(?:\\d+(?:\\.\\d+)?[a-z]?(?![A-Za-z])|\u0001\\d+\u0002)";
-  const OP = "(?:" + NUM + "|\\((?:[^()\\/]|\\([^()\\/]*\\))*\\)|\\[[^\\[\\]\\/]*\\])";
-  s = s.replace(/(?<![\d\/.])(\d+) (\d+)\/(\d+)(?![\d\/])/g, (m, w, n, d) => w + frac(n, d));
-  s = s.replace(/\^(\([^()]*\)|-?\w+)/g, (m, x) => hold(`<sup>${bare(x)}</sup>`));
-  const re = new RegExp("(?<![\\d\\/.A-Za-z√∛])(" + OP + ")\\s*\\/\\s*(" + OP + ")(?![\\d\\/])", "g");
-  for (let prev = ""; prev !== s; ) { prev = s; s = s.replace(re, (m, n, d) => frac(n, d)); }
-  s = s.replace(/([√∛])\s*(\((?:[^()]|\([^()]*\))*\)|\[[^\[\]]*\]|\d+(?:\.\d+)?|[a-z](?![a-z]))/gi, (m, r, x) =>
-    hold(`<span class="bk-s">${r === "∛" ? "<sup>3</sup>" : ""}<svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-label="root"><path d="M0 12 L2.5 11 L5.5 19 L10 0"/></svg><span class="bk-r">${bare(x)}</span></span>`));
-  for (let prev = ""; prev !== s; ) { prev = s; s = s.replace(re, (m, n, d) => frac(n, d)); }
-  for (let prev = ""; prev !== s; ) { prev = s; s = s.replace(/\u0001(\d+)\u0002/g, (m, k) => keep[k]); }
-  return s;
-}
-function addLanguage(q) {
-  const math = q.subject === "Mental Ability";
-  const show = (t) => (typeof t !== "string" ? t : math ? bookMath(enDigits(t)) : enDigits(t));
-  ["q", "options", "exp"].forEach((f) => {
-    const en = q[f], bn = q[f + "_bn"];
-    Object.defineProperty(q, f, { get: () => {
-      let v = (LANG === "bn" && bn) || en;
-      // Bangla byakhya-te dhap kom thakle puro English dhap-o dekhao
-      if (f === "exp" && math && LANG === "bn" && bn && (bn.length < en.length * 0.7 || bn.split("=").length < en.split("=").length))
-        v = bn + "<br><br><b>সম্পূর্ণ ধাপ (English)</b><br>" + en;
-      return f === "options" ? Object.fromEntries(Object.entries(v).map(([k, t]) => [k, show(t)])) : show(v);
-    } });
-  });
-}
-
-/* ===== প্রতিটা mock-এর প্রশ্ন আলাদা ফাইলে, দরকার হলে লোড হয় (file:// আর online দুই জায়গাতেই চলে) ===== */
-const mockData = {};
-function loadMockData(id, questions) { mockData[id] = questions; }
-function loadMock(m) {
-  if (m.loading) return m.loading;
-  const note = document.createElement("div");
-  note.textContent = "⏳ প্রশ্ন লোড হচ্ছে...";
-  note.style.cssText = "position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.6);color:#fff;font-weight:800;font-size:1.2rem";
-  document.body.appendChild(note);
-  m.loading = new Promise((resolve, reject) => {
-    const tag = document.createElement("script");
-    tag.src = "data/" + m.id + ".js";
-    tag.onload = () => {
-      const data = mockData[m.id];
-      if (!data) return reject();
-      Object.entries(data).forEach(([k, list]) => {
-        list.forEach(addLanguage);
-        m.questions[k].length = 0;
-        m.questions[k].push(...list);
-      });
-      m.loaded = true;
-      resolve();
-    };
-    tag.onerror = reject;
-    document.head.appendChild(tag);
-  }).then(() => note.remove(), (e) => {
-    note.remove();
-    m.loading = null;
-    alert("প্রশ্ন লোড হয়নি। data ফোল্ডার আর ইন্টারনেট ঠিক আছে কিনা দেখে আবার চেষ্টা করো।");
-    throw e;
-  });
-  return m.loading;
-}
 
 let QUIZ_DATA = MOCKS[0];
 
@@ -2774,23 +2676,15 @@ function applyQuizIdentity() {
   document.getElementById("meta-exam").textContent = exam;
   const levelMode = QUIZ_DATA.mode === "level";
   document.getElementById("meta-subject-label").textContent = levelMode ? "Scope:" : "Sections:";
-  document.getElementById("meta-subject").textContent = levelMode ? (QUIZ_DATA.scope || "—") : Object.values(QUIZ_DATA.questions).map((a) => a[0].subject).join(" · ");
+  document.getElementById("meta-subject").textContent = levelMode ? (QUIZ_DATA.scope || "—") : "GK · Math · Reasoning · English";
   document.getElementById("meta-chapter").textContent = String(Object.values(QUIZ_DATA.questions).reduce((n, a) => n + a.length, 0));
 }
 applyQuizIdentity();
 
 let LEVEL_MODE = QUIZ_DATA.mode === "level";   // Sectional / Chapter-wise (one subject): Easy / Medium / Hard / Mix
-let SECTIONS = LEVEL_MODE ? ["easy", "medium", "hard"] : Object.keys(QUIZ_DATA.questions);
-const ALL_CARDS = ["english","science","current","history","geography","polity","national","mental", "easy", "medium", "hard"];
+let SECTIONS = LEVEL_MODE ? ["easy", "medium", "hard"] : ["gk", "math", "reasoning", "english"];
+const ALL_CARDS = ["gk", "math", "reasoning", "english", "easy", "medium", "hard"];
 const LEVEL_META = {
-  english: { label: "English", badgeClass: "lv-gk" },
-  science: { label: "General Science", badgeClass: "lv-math" },
-  current: { label: "Current Affairs", badgeClass: "lv-reasoning" },
-  history: { label: "History", badgeClass: "lv-english" },
-  geography: { label: "Geography", badgeClass: "lv-gk" },
-  polity: { label: "Polity & Economy", badgeClass: "lv-math" },
-  national: { label: "National Movement", badgeClass: "lv-reasoning" },
-  mental: { label: "Mental Ability", badgeClass: "lv-english" },
   gk: { label: "GK", badgeClass: "lv-gk" },
   math: { label: "Math", badgeClass: "lv-math" },
   reasoning: { label: "Reasoning", badgeClass: "lv-reasoning" },
@@ -2803,12 +2697,10 @@ const LEVEL_META = {
 
 let session = null;
 
-function computeExamSeconds(numQuestions, m = QUIZ_DATA) {
-  // a mock with "minutes" keeps its own time, shared out per question
-  if (m.minutes) return Math.round(numQuestions * m.minutes * 60 / Object.values(m.questions).reduce((k, a) => k + a.length, 0));
+function computeExamSeconds(numQuestions) {
   // Formula: Exam Time (Minutes) = (Selected Level Questions * 10) / 8
   const minutesFloat = (numQuestions * 60) / 85;
-  return m.stage === "Prelims" ? numQuestions * 45 : Math.round(minutesFloat * 60); // WBCS Prelims: 200 Q / 150 min
+  return Math.round(minutesFloat * 60);
 }
 
 function formatSecondsToMMSS(totalSec) {
@@ -2850,6 +2742,7 @@ function shuffleCopy(arr) {
 }
 
 function initDifficultyCards() {
+  if (!QUIZ_DATA.loaded) return;
   ALL_CARDS.forEach((k) => { if (!SECTIONS.includes(k)) document.getElementById(`btn-level-${k}`).style.setProperty("display", "none", "important"); });
   if (LEVEL_MODE) document.querySelector("#btn-level-mix .lc-name").textContent = "Mix";
   SECTIONS.concat("mix").forEach((lvl) => {
@@ -2958,8 +2851,7 @@ function renderQuestion() {
 
 
   document.getElementById("q-type-badge").textContent = `${qObj.subject} · ${qObj.type} · ${qObj.diff}`;
-  LANG = session.bnVisible[idx] ? "bn" : "en";
-  const isBengali = LANG === "bn";
+  const isBengali = Boolean(session.bnVisible[idx]);
   document.getElementById("question-en").innerHTML = qObj.q + qObj.img;
 
   // Bengali is a display mode: show the Bengali question and Bengali options together.
@@ -2967,10 +2859,7 @@ function renderQuestion() {
   bnBox.textContent = "";
   bnBox.classList.add("hidden");
   const bnToggle = document.getElementById("bn-toggle-btn");
-  if (bnToggle) {
-    bnToggle.textContent = isBengali ? "🌐 English" : "🌐 বাংলা";
-    bnToggle.classList.toggle("hidden", !qObj.q_bn);
-  }
+  if (bnToggle) bnToggle.textContent = isBengali ? "English" : "বাংলা";
 
   const optContainer = document.getElementById("options-container");
   optContainer.innerHTML = "";
@@ -2995,7 +2884,9 @@ function renderQuestion() {
     spanLetter.textContent = letter;
 
     const spanText = document.createElement("span");
-    const optionText = qObj.options[letter];
+    const optionText = isBengali
+      ? ((qObj.options_bn && qObj.options_bn[letter]) || qObj.options[letter])
+      : qObj.options[letter];
     spanText.innerHTML = optionText;
 
     btn.appendChild(spanLetter);
@@ -3046,10 +2937,10 @@ function selectOption(letter) {
   renderQuestion();
 }
 
-// English by default; Bengali only for the question where the button is pressed.
 function toggleBengaliTranslation() {
-  const i = session.currentIndex;
-  session.bnVisible[i] = !session.bnVisible[i];
+  if (!session) return;
+  const idx = session.currentIndex;
+  session.bnVisible[idx] = !session.bnVisible[idx];
   renderQuestion();
 }
 
@@ -3108,7 +2999,6 @@ function retakeCurrentLevel() {
 }
 
 function finishQuiz(isTimeout) {
-  LANG = "en";
   if (!session || session.submitted) return;
   session.submitted = true;
   session.timedOut = Boolean(isTimeout);
@@ -3225,8 +3115,8 @@ function libEsc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, (c) =>
 
 const LIB_PAL = [["#1e3a8a","#4f46e5","#0f766e"],["#7c2d12","#db2777","#6d28d9"],["#064e3b","#059669","#0e7490"],["#4c1d95","#7c3aed","#be185d"],["#9a3412","#ea580c","#ca8a04"],["#0c4a6e","#0284c7","#4f46e5"]];
 const LIB_ICO = ["🚀","🎯","⚡","🔥","🏅","🧠"];
-const LIB_SEC = { english: "English", science: "General Science", current: "Current Affairs", history: "History", geography: "Geography", polity: "Polity & Economy", national: "National Movement", mental: "Mental Ability", gk: "GK", math: "Math", reasoning: "Reasoning", english: "English", easy: "Easy", medium: "Medium", hard: "Hard" };
-let libFilter = "all", libExam = null, libStage = null, libMonth = null, libWeek = null;
+const LIB_SEC = { gk: "GK", math: "Math", reasoning: "Reasoning", english: "English", easy: "Easy", medium: "Medium", hard: "Hard" };
+let libFilter = "all", libExam = null, libStage = null;
 
 function libRecord(m, i) {
   try { return JSON.parse(localStorage.getItem(mockKey(m, i)) || "null"); } catch (e) { return null; }
@@ -3270,8 +3160,7 @@ function renderMockLibrary() {
   if (libExam && !examsAll.includes(libExam)) libExam = null;
   if (!libExam) libStage = null;
   if (libStage && !stagesAll.includes(libStage)) libStage = null;
-  if (!libMonth) libWeek = null;
-  const idxOf = (g, s) => MOCKS.map((m, i) => i).filter((i) => !mockMonth(MOCKS[i]) && mockGroup(MOCKS[i]) === g && (s == null || mockStage(MOCKS[i]) === s));
+  const idxOf = (g, s) => MOCKS.map((m, i) => i).filter((i) => mockGroup(MOCKS[i]) === g && (s == null || mockStage(MOCKS[i]) === s));
   const stat = (idxs) => ({ n: idxs.length, q: idxs.reduce((a, i) => a + mockCount(MOCKS[i]), 0), done: idxs.filter((i) => recs[i]).length });
   const crumb = document.getElementById("lib-crumb"), fbox = document.getElementById("lib-filters"), grid = document.getElementById("mock-grid"), ttl = document.getElementById("lib-title");
 
@@ -3291,7 +3180,7 @@ function renderMockLibrary() {
   let html = "";
   fbox.style.display = "none"; fbox.innerHTML = "";
   grid.className = "mock-grid";
-  if (!libExam && !libMonth) {
+  if (!libExam) {
     // ---- Level 1: Exam cards
     ttl.textContent = "কোন Exam-এর Mock দেবে? 🎯";
     crumb.innerHTML = "";
@@ -3299,30 +3188,18 @@ function renderMockLibrary() {
       const pills = stagesAll.map((s) => `<span class="mk-sec">${STAGE_ICO[s] || "📚"} ${libEsc(s)} ${idxOf(g, s).length}</span>`).join("");
       return navCard("e", g, LIB_PAL[k % LIB_PAL.length], EXAM_ICO[g] || "📋", g, stat(idxOf(g)), pills, k);
     }).join("");
-    const last = Math.max(2, ...MOCKS.map(mockMonth));
-    html += Array.from({ length: last }, (_, k) => navCard("m", k + 1, LIB_PAL[(k + 1) % LIB_PAL.length], "🗓️", monthName(k + 1), stat(MOCKS.map((m, i) => i).filter((i) => mockMonth(MOCKS[i]) === k + 1)), "", k + examsAll.length)).join("");
     grid.classList.add("nav-grid");
-  } else if (libExam && !libStage) {
+  } else if (!libStage) {
     // ---- Level 2: Stage cards (Prelims / Mains)
     ttl.textContent = `${libExam} — কোন Stage? 🧭`;
     crumb.innerHTML = `<button type="button" class="lib-back" data-back="1">← সব Exam</button><span class="lib-trail">${EXAM_ICO[libExam] || "📋"} ${libEsc(libExam)}</span>`;
     html = stagesAll.map((s, k) => navCard("s", s, STAGE_PAL[s] || LIB_PAL[(k + 2) % LIB_PAL.length], STAGE_ICO[s] || "📚", s, stat(idxOf(libExam, s)), "", k, `${libEsc(libExam)} ${libEsc(s)}-এর Mock শীঘ্রই যোগ হবে`)).join("");
     grid.classList.add("nav-grid");
-  } else if (libMonth && libWeek === null) {
-    // ---- Level 4: Week folders + Full Mock folder of that month
-    ttl.textContent = `${monthName(libMonth)} 📂`;
-    crumb.innerHTML = `<button type="button" class="lib-back" data-back="1">← সব Folder</button><span class="lib-trail">🗓️ ${monthName(libMonth)}</span>`;
-    const inMonth = MOCKS.map((m, i) => i).filter((i) => mockMonth(MOCKS[i]) === libMonth);
-    const weeks = Math.max(4, ...inMonth.map((i) => mockWeek(MOCKS[i])));
-    const folders = Array.from({ length: weeks }, (_, k) => k + 1).concat(0);
-    html = folders.map((w, k) => navCard("w", w, LIB_PAL[k % LIB_PAL.length], w ? "📅" : "🏆", weekName(w), stat(inMonth.filter((i) => mockWeek(MOCKS[i]) === w)), "", k)).join("");
-    grid.classList.add("nav-grid");
   } else {
-    // ---- Mock list: a week / Full Mock folder, or a WBCS stage
-    const trail = libMonth ? `${monthName(libMonth)} <i>›</i> ${weekName(libWeek)}` : `${libEsc(libExam)} <i>›</i> ${libEsc(libStage)}`;
-    ttl.textContent = libMonth ? `${monthName(libMonth)} · ${weekName(libWeek)} 🚀` : `${libExam} · ${libStage} Mock 🚀`;
-    crumb.innerHTML = `<button type="button" class="lib-back" data-back="1">← ${libMonth ? monthName(libMonth) : libEsc(libExam)}</button><span class="lib-trail">${trail}</span>`;
-    const idxs = libMonth ? MOCKS.map((m, i) => i).filter((i) => mockMonth(MOCKS[i]) === libMonth && mockWeek(MOCKS[i]) === libWeek) : idxOf(libExam, libStage);
+    // ---- Level 3: the mocks of that Exam + Stage
+    ttl.textContent = `${libExam} · ${libStage} Mock 🚀`;
+    crumb.innerHTML = `<button type="button" class="lib-back" data-back="1">← ${libEsc(libExam)}</button><span class="lib-trail">${EXAM_ICO[libExam] || "📋"} ${libEsc(libExam)} <i>›</i> ${STAGE_ICO[libStage] || "📚"} ${libEsc(libStage)}</span>`;
+    const idxs = idxOf(libExam, libStage);
     const doneV = idxs.filter((i) => recs[i]).length;
     const counts = { all: idxs.length, new: idxs.length - doneV, done: doneV };
     const fdefs = [["all", "📚 সব Mock"], ["new", "✨ দেওয়া হয়নি"], ["done", "✅ দেওয়া হয়েছে"]];
@@ -3343,21 +3220,19 @@ function renderMockLibrary() {
         <span class="mk-wm">${String(no).padStart(2, "0")}</span>
         <span class="mk-top"><span class="mk-lft"><span class="mk-no">MOCK ${no}</span>${nextTag}</span><span class="mk-ico">${LIB_ICO[i % LIB_ICO.length]}</span></span>
         <span class="mk-title">${libEsc(m.title)}</span>
-        <span class="mk-meta"><span>📝 ${n} প্রশ্ন</span><span>⏱ ${formatReadableDuration(computeExamSeconds(n, m))}</span><span>🎯 ${n} নম্বর</span></span>
+        <span class="mk-meta"><span>📝 ${n} প্রশ্ন</span><span>⏱ ${formatReadableDuration(computeExamSeconds(n))}</span><span>🎯 ${n} নম্বর</span></span>
         <span class="mk-secs">${secs}</span>
         <span class="mk-foot"><span class="mk-status">${ring}<span><span class="mk-st1">${st1}</span><br><span class="mk-st2">${st2}</span></span></span><span class="mk-go">${r ? "Reattempt 🔁" : "Start Test →"}</span></span>
       </button>`;
     };
     const shown = idxs.filter((i) => !((libFilter === "new" && recs[i]) || (libFilter === "done" && !recs[i])));
-    html = !idxs.length ? `<div class="lib-empty">🚧 এই folder-এর Mock শীঘ্রই আসছে...</div>`
+    html = !idxs.length ? `<div class="lib-empty">🚧 ${libEsc(libExam)} ${libEsc(libStage)}-এর Mock শীঘ্রই আসছে...</div>`
          : shown.length ? shown.map((i) => card(MOCKS[i], i)).join("") : `<div class="lib-empty">এই তালিকায় কোনো Mock নেই 🎉</div>`;
   }
   grid.innerHTML = html;
-  crumb.querySelectorAll("[data-back]").forEach((b) => b.onclick = () => { if (libWeek !== null) libWeek = null; else if (libMonth) libMonth = null; else if (libStage) libStage = null; else libExam = null; libFilter = "all"; renderMockLibrary(); window.scrollTo(0, 0); });
+  crumb.querySelectorAll("[data-back]").forEach((b) => b.onclick = () => { if (libStage) libStage = null; else libExam = null; libFilter = "all"; renderMockLibrary(); window.scrollTo(0, 0); });
   grid.querySelectorAll("[data-e]").forEach((b) => b.onclick = () => { libExam = b.dataset.e; libStage = null; libFilter = "all"; renderMockLibrary(); window.scrollTo(0, 0); });
   grid.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => { libStage = b.dataset.s; libFilter = "all"; renderMockLibrary(); window.scrollTo(0, 0); });
-  grid.querySelectorAll("[data-m]").forEach((b) => b.onclick = () => { libMonth = Number(b.dataset.m); libWeek = null; libFilter = "all"; renderMockLibrary(); window.scrollTo(0, 0); });
-  grid.querySelectorAll("[data-w].nav-card").forEach((b) => b.onclick = () => { libWeek = Number(b.dataset.w); libFilter = "all"; renderMockLibrary(); window.scrollTo(0, 0); });
   fbox.querySelectorAll("[data-k]").forEach((b) => b.onclick = () => { libFilter = b.dataset.k; renderMockLibrary(); });
   requestAnimationFrame(() => requestAnimationFrame(() => {
     grid.querySelectorAll(".mk-ring[data-p]").forEach((el) => el.style.setProperty("--p", el.dataset.p));
@@ -3373,10 +3248,10 @@ function renderSelection() {
   const m = QUIZ_DATA, i = Math.max(0, MOCKS.indexOf(m)), pal = LIB_PAL[i % LIB_PAL.length], n = mockCount(m);
   const hero = document.getElementById("sel-hero");
   hero.style.setProperty("--c1", pal[0]); hero.style.setProperty("--c2", pal[1]); hero.style.setProperty("--c3", pal[2]);
-  document.getElementById("sel-badge").textContent = MOCKS.length > 1 ? `${mockStage(m).toUpperCase()}${mockPath(m) && " · " + mockPath(m)} · MOCK ${mockNo(m)}` : (m.badge || "MOCK TEST");
+  document.getElementById("sel-badge").textContent = MOCKS.length > 1 ? `${mockStage(m).toUpperCase()} MOCK ${mockNo(m)}` : (m.badge || "MOCK TEST");
   document.getElementById("sel-title").textContent = m.title || "Mock Test";
   document.getElementById("sel-exam").textContent = [m.exam, m.subject].filter(Boolean).join(" · ");
-  const secNames = LEVEL_MODE ? (m.scope || "") : Object.values(QUIZ_DATA.questions).map((a) => a[0].subject).join(" · ");
+  const secNames = LEVEL_MODE ? (m.scope || "") : "GK · Math · Reasoning · English";
   document.getElementById("sel-pills").innerHTML =
     `<span class="sel-pill">📝 ${n} প্রশ্ন</span><span class="sel-pill">⏱ ${formatReadableDuration(computeExamSeconds(n))}</span><span class="sel-pill">🎯 ${n} নম্বর</span>` +
     (secNames ? `<span class="sel-pill">📚 ${libEsc(secNames)}</span>` : "");
@@ -3416,10 +3291,10 @@ function showMockLibrary() {
 }
 
 function selectMock(i) {
-  if (!MOCKS[i].loaded) { loadMock(MOCKS[i]).then(() => selectMock(i)); return; }
+  if (!MOCKS[i].loaded) { loadMock(i); return; }
   QUIZ_DATA = MOCKS[i];
   LEVEL_MODE = QUIZ_DATA.mode === "level";
-  SECTIONS = LEVEL_MODE ? ["easy", "medium", "hard"] : Object.keys(QUIZ_DATA.questions);
+  SECTIONS = LEVEL_MODE ? ["easy", "medium", "hard"] : ["gk", "math", "reasoning", "english"];
   LEVEL_META.mix.label = LEVEL_MODE ? "Mix" : "Full Mock";
   applyQuizIdentity();
   const hd = document.querySelector(".quiz-header"); if (hd) hd.style.display = "";
@@ -3757,7 +3632,7 @@ document.addEventListener("fullscreenchange", function() {
     const sumQ = qs.reduce((a,b)=>a+b,0), avgQ = n ? sumQ/n : 0, maxQ = Math.max(...qs, 0.1);
     const slow = qs.indexOf(Math.max(...qs)), fast = qs.indexOf(Math.min(...qs));
     // ===== Result analysis: weak areas first =====
-    const SUBS = [...new Set(Q.map(q=>q.subject))];
+    const SUBS = ['GK','Math','Reasoning','English'];
     const chMap = {};
     Q.forEach((q,i) => {
       const k = q.subject + ' · ' + q.type;
@@ -3779,6 +3654,17 @@ document.addEventListener("fullscreenchange", function() {
       ['তাড়াহুড়োয় ভুল', 'গড় সময়ের অর্ধেকেরও কমে উত্তর দিয়েছো — আন্দাজ কমাও।', sumQ ? wi.filter(i => qs[i] < avgQ*0.5) : []],
       ['সময় নিয়েও ভুল', 'গড়ের দেড়গুণের বেশি সময় লেগেছে — concept বা formula আবার পড়ো।', sumQ ? wi.filter(i => qs[i] > avgQ*1.5) : []]
     ].filter(k => k[2].length);
+    // ===== Sub-topic wise table: most marks lost first =====
+    const sbMap = {};
+    Q.forEach((q,i) => {
+      const name = q.sub || q.type, ch = q.subject + ' · ' + q.type;
+      const o = sbMap[ch + '|' + name] || (sbMap[ch + '|' + name] = {name, ch, t:0, c:0, w:0, s:0});
+      o.t++; o[st[i]]++;
+    });
+    const sbRows = Object.values(sbMap).sort((a,b) => lost(b)-lost(a) || a.c/a.t - b.c/b.t || a.ch.localeCompare(b.ch));
+    const sbTable = `<details class="rx-card" id="rx-subtopics"><summary>🧩 Sub-topic অনুযায়ী ফল — ${sbRows.length}টা</summary>
+      <p class="an-note">বেশি নম্বর হারানো sub-topic আগে। Accuracy = ঠিক ÷ attempt; attempt না করলে — দেখাবে।</p>
+      <div class="rx-scroll"><table class="rx-table"><thead><tr><th>Sub-topic</th><th>✅</th><th>❌</th><th>⏭</th><th>Accuracy</th></tr></thead><tbody>${sbRows.map(o => `<tr><th style="text-align:left;white-space:normal">${esc(o.name)}<br><small class="an-note">${esc(o.ch)}</small></th><td>${o.c}/${o.t}</td><td>${o.w}</td><td>${o.s}</td><td>${o.c+o.w ? Math.round(o.c/(o.c+o.w)*100)+'%' : '—'}</td></tr>`).join('')}</tbody></table></div></details>`;
     const top = document.createElement('div'); top.id = 'rx-top';
     const table = (title, rows) => `<h4>${title}</h4><div class="rx-scroll"><table class="rx-table"><thead><tr><th></th><th>Total</th><th>✅</th><th>❌</th><th>⏭</th><th>Accuracy</th></tr></thead><tbody>${rows.map(g=>`<tr><th>${g.name}</th><td>${g.t}</td><td>${g.c}</td><td>${g.w}</td><td>${g.s}</td><td>${g.acc.toFixed(0)}%</td></tr>`).join('')}</tbody></table></div>`;
     top.innerHTML = `
@@ -3804,6 +3690,7 @@ document.addEventListener("fullscreenchange", function() {
       <p class="an-note">Chapter-এ tap করলে sub-topic দেখবে, Q নম্বরে tap করলে ব্যাখ্যা। কোনো chapter-এ ১–২টা প্রশ্ন থাকলে সেটা শুধু ইঙ্গিত, পাকা বিচার নয়।</p>
       ${red.length ? `<h4>🔴 দুর্বল (অর্ধেকের কম ঠিক) — ${red.length}টা</h4><div style="--an:#dc2626">${red.map((o,i) => chRow(o, i<3)).join('')}</div>` : ''}
       ${yellow.length ? `<h4>🟡 আরও practice দরকার — ${yellow.length}টা</h4><div style="--an:#f59e0b">${yellow.map(o => chRow(o)).join('')}</div>` : ''}</div>` : ''}
+    ${sbTable}
     ${kinds.length ? `<div class="rx-card rx-mist"><h4>🔍 ভুল কেন হচ্ছে</h4>${kinds.map(k => `<p><b>${k[0]} (${k[2].length})</b><br><span class="an-note">${k[1]}</span></p><div class="rx-mchips">${chips(k[2])}</div>`).join('')}</div>` : ''}
     ${strong.length ? `<details class="rx-card"><summary>🟢 যেগুলো সব ঠিক হয়েছে — ${strong.length}টা chapter</summary><p>${strong.map(o => esc(o.name) + ' (' + o.t + ')').join(' · ')}</p></details>` : ''}
     <details class="rx-card rx-timecard"><summary>⏱ সময় ও level (আরও বিস্তারিত)</summary>
@@ -3826,13 +3713,12 @@ document.addEventListener("fullscreenchange", function() {
     list.innerHTML = Q.map((q,i)=>{
       const u = A[i], s = st[i];
       const you = u ? `<span class="rx-chip ${s==='c'?'g':'r'}">You: ${u}. ${q.options[u]}</span>` : `<span class="rx-chip n">Not attempted</span>`;
-      return `<details class="rx-item" id="rx-q${i}" data-s="${s}" style="--sc:${sCol[s]}"><summary><span class="rx-n">Q${i+1}</span><div><div class="rx-qt">${q.q}</div><div class="rx-ans">${s==='c'?'Correct':s==='w'?'Wrong':'Skipped'} · answer ${q.ans} · ⏱ ${fT(qs[i])}</div><div class="rx-ans">${esc(q.type)}${q.sub && q.sub!==q.type ? ' › ' + esc(q.sub) : ''}</div></div></summary>
+      return `<details class="rx-item" id="rx-q${i}" data-s="${s}" style="--sc:${sCol[s]}"><summary><span class="rx-n">Q${i+1}</span><div><div class="rx-qt">${q.q}</div><div class="rx-ans">${s==='c'?'Correct':s==='w'?'Wrong':'Skipped'} · answer ${q.ans} · ⏱ ${fT(qs[i])}</div></div></summary>
       <div class="rx-body">
-        <div class="rx-answers"><span class="rx-chip n">📚 Topic: ${esc(q.type)}</span>${q.sub && q.sub!==q.type ? `<span class="rx-chip n">🔖 Sub-topic: ${esc(q.sub)}</span>` : ''}</div>
         ${q.img}
         <div class="rx-opts"><span class="rx-lbl">Options</span>${['A','B','C','D'].map(k=>`<div class="rx-o rx-o${k}${k===q.ans?' rx-oc':''}${u&&k===u&&k!==q.ans?' rx-ow':''}"><b>${k}</b><i>${q.options[k]}${k===q.ans?' ✔':(u&&k===u?' ✖':'')}</i></div>`).join('')}</div>
         <div class="rx-answers">${you}<span class="rx-chip g">Correct: ${q.ans}. ${q.options[q.ans]}</span></div>
-        <div class="rx-exp"><div class="rx-et rx-et-bn">ব্যাখ্যা / Explanation</div><div class="rx-ex rx-ex-bn">${q.exp}</div></div></div></details>`;
+        <div class="rx-exp"><div class="rx-et rx-et-bn">বাংলা ব্যাখ্যা</div><div class="rx-ex rx-ex-bn">${q.exp}</div></div></div></details>`;
     }).join('') + '<div class="rx-empty" id="rx-empty" style="display:none">Kono question nei ei tab-e 🎉</div>';
     function show(k){
       let any = false;
@@ -4070,10 +3956,10 @@ const SCORE_URL = "https://script.google.com/macros/s/AKfycbw5vfe-JKiqhdO3AXj60S
 (() => {
   const $ = id => document.getElementById(id);
   let saved = '';
-  try { saved = (localStorage.getItem('wbcs-name-ok') || '').trim(); } catch (e) {}
+  try { saved = (localStorage.getItem('wbp-name-ok') || '').trim(); } catch (e) {}
   const name = () => saved;
   let mobile = '';
-  try { mobile = localStorage.getItem('wbcs-mobile-ok') || ''; } catch (e) {}
+  try { mobile = localStorage.getItem('wbp-mobile-ok') || ''; } catch (e) {}
   const okMobile = m => /^[6-9]\d{9}$/.test(m);
   const rankUrl = id => SCORE_URL + '?mock=' + encodeURIComponent(id) + '&me=' + encodeURIComponent(mobile);
   const box = document.createElement('div');
@@ -4111,7 +3997,7 @@ const SCORE_URL = "https://script.google.com/macros/s/AKfycbw5vfe-JKiqhdO3AXj60S
 @keyframes jgUp{to{transform:translateY(-115vh) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#jg-gate,#jg-gate *{animation:none!important}#jg-gate .jg-fl{display:none}}`;
   document.head.appendChild(css);
-  const lines = ['আজকের পরিশ্রম, কালকের সাফল্য ✨', 'WBCS-এর প্রস্তুতি নাও 🏛️', 'ভুল থেকেই শেখা হয় 📖', 'নিজেকে যাচাই করো, এগিয়ে যাও 💪'];
+  const lines = ['আজকের পরিশ্রম, কালকের সাফল্য ✨', 'WBP Constable Mains-এর প্রস্তুতি নাও 👮', 'ভুল থেকেই শেখা হয় 📖', 'নিজেকে যাচাই করো, এগিয়ে যাও 💪'];
   let li = 0, tick = null;
   const animate = () => {
     const line = gate.querySelector('.jg-line');
@@ -4139,7 +4025,7 @@ const SCORE_URL = "https://script.google.com/macros/s/AKfycbw5vfe-JKiqhdO3AXj60S
     const m = $('st-mob').value.trim();
     if (!okMobile(m)) { $('st-err').textContent = 'সঠিক ১০ সংখ্যার মোবাইল নম্বর লেখো।'; $('st-mob').focus(); return; }
     saved = v; mobile = m;
-    try { localStorage.setItem('wbcs-name-ok', v); localStorage.setItem('wbcs-mobile-ok', m); } catch (err) {}
+    try { localStorage.setItem('wbp-name-ok', v); localStorage.setItem('wbp-mobile-ok', m); } catch (err) {}
     clearInterval(tick);
     gate.style.display = 'none'; document.body.style.overflow = '';
     paint(); window.scrollTo(0, 0);
@@ -4245,7 +4131,7 @@ const SCORE_URL = "https://script.google.com/macros/s/AKfycbw5vfe-JKiqhdO3AXj60S
     };
     MOCKS.forEach((m, i) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.textContent = mockGroup(m) + ' · ' + mockStage(m) + (mockPath(m) && ' · ' + mockPath(m)) + ' · ' + mockNo(m); b.dataset.id = m.id;
+      b.type = 'button'; b.textContent = mockGroup(m) + ' · ' + mockStage(m) + ' · ' + mockNo(m); b.dataset.id = m.id;
       b.onclick = () => { id = m.id; sec = ''; load(); };
       nav.appendChild(b);
     });
@@ -4260,8 +4146,8 @@ const SCORE_URL = "https://script.google.com/macros/s/AKfycbw5vfe-JKiqhdO3AXj60S
 </script>
 <script id="reattempt-js">
 (() => {
-  const who = () => { try { return (localStorage.getItem('wbcs-name-ok') || '').trim().toLowerCase(); } catch (e) { return ''; } };
-  const read = () => { try { return JSON.parse(localStorage.getItem('wbcs-tries')) || {}; } catch (e) { return {}; } };
+  const who = () => { try { return (localStorage.getItem('wbp-name-ok') || '').trim().toLowerCase(); } catch (e) { return ''; } };
+  const read = () => { try { return JSON.parse(localStorage.getItem('wbp-tries')) || {}; } catch (e) { return {}; } };
   const key = level => who() + '|' + QUIZ_DATA.id + ':' + level;
   const screen = document.getElementById('selection-screen');
   const paint = () => {
@@ -4371,7 +4257,7 @@ const SCORE_URL = "https://script.google.com/macros/s/AKfycbw5vfe-JKiqhdO3AXj60S
     ov.className = 'rv' + (dark ? ' rv-dark' : '');
     const stars = reduce ? '' : Array.from({ length: 14 }, (_, i) => `<span class="rv-star" style="left:${Math.round(Math.random() * 96)}%;animation-duration:${9 + Math.random() * 10}s;animation-delay:${-Math.random() * 12}s">${['✨', '⭐', '💫', '📚', '🎯'][i % 5]}</span>`).join('');
     ov.innerHTML = `<div class="rv-fx"><i class="rv-blob"></i><i class="rv-blob"></i><i class="rv-blob"></i>${stars}</div><div class="rv-wrap">
-      <div class="rv-top"><button type="button" class="rv-back" data-close>← ফিরে যাও</button><h2>📄 আমার রেজাল্ট · ${libEsc(lvl)}</h2>${items.some(x => x.q.q_bn) ? '<button type="button" class="rv-back" data-lang style="margin-left:auto;background:#7c3aed">🌐 বাংলা</button>' : ''}</div>
+      <div class="rv-top"><button type="button" class="rv-back" data-close>← ফিরে যাও</button><h2>📄 আমার রেজাল্ট · ${libEsc(lvl)}</h2></div>
       ${items.length ? `
       <div class="rv-hero" style="background:${mood[1]}">
         <div class="rv-ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52" fill="none" stroke-width="10"/><circle class="fg" cx="60" cy="60" r="52" fill="none" stroke-width="10" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>
@@ -4388,9 +4274,8 @@ const SCORE_URL = "https://script.google.com/macros/s/AKfycbw5vfe-JKiqhdO3AXj60S
     const old = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = e => { if (e.key === 'Escape') close(); };
-    const close = () => { LANG = 'en'; ov.remove(); document.body.style.overflow = old; removeEventListener('keydown', onKey); };
+    const close = () => { ov.remove(); document.body.style.overflow = old; removeEventListener('keydown', onKey); };
     addEventListener('keydown', onKey);
-    LANG = 'en';
     ov.querySelector('[data-close]').onclick = close;
     if (!items.length) return;
     // animate ring, number, bars
@@ -4424,24 +4309,14 @@ const SCORE_URL = "https://script.google.com/macros/s/AKfycbw5vfe-JKiqhdO3AXj60S
       setTimeout(() => box.remove(), 5500);
     }
     const listEl = ov.querySelector('[data-list]');
-    let cur = 'all';
-    const show = (f, keep) => {
-      cur = f;
+    const show = f => {
       const list = items.filter(x => f === 'all' || x.s === f);
-      listEl.innerHTML = list.map(({ q, a, s, n }, i) => `<div class="rv-card" style="--c:${COL[s]};animation-delay:${Math.min(i, 8) * 60}ms"><span class="rv-qn">Q${n} · ${s === 'right' ? '✅ ঠিক' : s === 'wrong' ? '❌ ভুল' : '⏭ Skip'}</span><div style="font-size:.82rem;font-weight:700;opacity:.75;margin-bottom:6px">📚 ${libEsc(q.type)}${q.sub && q.sub !== q.type ? ' › ' + libEsc(q.sub) : ''}</div><div>${q.q}${q.img || ''}</div>
+      listEl.innerHTML = list.map(({ q, a, s, n }, i) => `<div class="rv-card" style="--c:${COL[s]};animation-delay:${Math.min(i, 8) * 60}ms"><span class="rv-qn">Q${n} · ${s === 'right' ? '✅ ঠিক' : s === 'wrong' ? '❌ ভুল' : '⏭ Skip'}</span><div>${q.q}${q.img || ''}</div>
         ${Object.entries(q.options).map(([k, v]) => `<div class="rv-opt ${k === q.ans ? 'ok' : k === a ? 'bad' : ''}">${k}. ${v}${k === q.ans ? ' ✅ সঠিক' : ''}${k === a ? ' · তোমার উত্তর' + (k === q.ans ? '' : ' ❌') : ''}</div>`).join('')}
         ${a ? '' : '<p class="rv-skipnote">⏭ তুমি এটা skip করেছিলে</p>'}
         ${q.exp ? `<details class="rv-exp"><summary>💡 ব্যাখ্যা দেখো</summary><div>${q.exp}</div></details>` : ''}</div>`).join('') || '<p style="font-weight:800;padding:14px">🎉 এই ভাগে কোনো প্রশ্ন নেই!</p>';
       ov.querySelectorAll('.rv-tab').forEach(b => b.classList.toggle('on', b.dataset.f === f));
-      if (!keep) ov.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-    const lb = ov.querySelector('[data-lang]');
-    if (lb) lb.onclick = () => {
-      LANG = LANG === 'bn' ? 'en' : 'bn';
-      lb.textContent = LANG === 'bn' ? '🌐 English' : '🌐 বাংলা';
-      const y = ov.scrollTop;
-      show(cur, true);
-      ov.scrollTop = y;
+      ov.scrollTo({ top: 0, behavior: 'smooth' });
     };
     [['wrong', '❌ ভুল', wrong], ['skip', '⏭ Skip', skip], ['right', '✅ ঠিক', right], ['all', '📚 সব', items.length]].forEach(([f, label, n]) => {
       const b = document.createElement('button');
@@ -4472,7 +4347,7 @@ const SCORE_URL = "https://script.google.com/macros/s/AKfycbw5vfe-JKiqhdO3AXj60S
     const all = read(), k = key(session.level), old = all[k];
     const sheet = session.questions.map((q, i) => [q.id, session.answers[i]]);
     all[k] = old ? { ...old, total, last: score, sheet } : { first: score, total, last: score, sheet };
-    try { localStorage.setItem('wbcs-tries', JSON.stringify(all)); } catch (e) {}
+    try { localStorage.setItem('wbp-tries', JSON.stringify(all)); } catch (e) {}
     const card = document.getElementById('rk-res');
     if (card && old) {
       const p = document.createElement('p');
