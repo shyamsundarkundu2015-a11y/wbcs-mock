@@ -2678,6 +2678,7 @@ body.pro-light .sel-rules b{color:#be185d}
 
 <script src="data/list.js"></script>
 <script src="data/index.js"></script>
+<script src="data/clerkship.js"></script>
 <script>
 /* প্রশ্ন আছে data/ ফোল্ডারে, ছবি images/ ফোল্ডারে। নতুন mock যোগ করার নিয়ম data/list.js-এর উপরে লেখা আছে। */
 const MOCKS = MOCK_LIST.map((meta) => {
@@ -2695,10 +2696,10 @@ const MOCKS = MOCK_LIST.map((meta) => {
  * Library এই ক্রমে Exam → Stage (Prelims / Mains) → Mock সাজায়।
  * নতুন Exam যোগ করতে EXAM_ORDER-এ নাম লেখো, আর সেই exam-এর mock-এ "group": "<ওই নাম>", "stage": "Prelims" বা "Mains" দাও।
  */
-const EXAM_ORDER = ["WBCS", "WBP Constable", "KP Constable", "WBP Sergeant", "KP Sergeant"];
+const EXAM_ORDER = ["WBCS", "Clerkship", "WBP Constable", "KP Constable", "WBP Sergeant", "KP Sergeant"];
 const STAGES = ["Prelims", "Mains"];
 const STAGE_ICO = { Prelims: "📝", Mains: "🎯" };
-const EXAM_ICO = { WBCS: "🏛️", "WBP Constable": "🚓", "KP Constable": "👮", "WBP Sergeant": "🎖️", "KP Sergeant": "🛡️" };
+const EXAM_ICO = { WBCS: "🏛️", Clerkship: "🗂️", "WBP Constable": "🚓", "KP Constable": "👮", "WBP Sergeant": "🎖️", "KP Sergeant": "🛡️" };
 const STAGE_PAL = { Prelims: ["#0c4a6e", "#0284c7", "#0e7490"], Mains: ["#7c2d12", "#db2777", "#6d28d9"] };
 function mockStage(m) { if (m.stage) return m.stage; return /prelim/i.test(m.exam || "") ? "Prelims" : /main/i.test(m.exam || "") ? "Mains" : "Other"; }
 function mockGroup(m) { if (m.group) return m.group; return String(m.exam || "Other").replace(/\s*(preliminary|prelims?|mains?)\s*$/i, "").trim() || "Other"; }
@@ -3385,7 +3386,7 @@ function renderMockLibrary() {
         <span class="mk-wm">${String(no).padStart(2, "0")}</span>
         <span class="mk-top"><span class="mk-lft"><span class="mk-no">MOCK ${no}</span>${nextTag}</span><span class="mk-ico">${LIB_ICO[i % LIB_ICO.length]}</span></span>
         <span class="mk-title">${libEsc(m.title)}</span>
-        <span class="mk-meta"><span>📝 ${n} প্রশ্ন</span><span>⏱ ${formatReadableDuration(computeExamSeconds(n, m))}</span><span>🎯 ${n} নম্বর</span></span>
+        <span class="mk-meta"><span>📝 ${n} প্রশ্ন</span><span>⏱ ${formatReadableDuration(computeExamSeconds(n, m))}</span><span>🎯 ${m.marks || n} নম্বর</span></span>
         <span class="mk-secs">${secs}</span>
         <span class="mk-foot"><span class="mk-status">${ring}<span><span class="mk-st1">${st1}</span><br><span class="mk-st2">${st2}</span></span></span><span class="mk-go">${r ? "Reattempt 🔁" : "Start Test →"}</span></span>
       </button>`;
@@ -3458,6 +3459,7 @@ function showMockLibrary() {
 }
 
 function selectMock(i) {
+  if (MOCKS[i].page) { location.href = MOCKS[i].page; return; }   // লিখিত (Mains) paper আলাদা page-এ
   if (!MOCKS[i].loaded) { loadMock(MOCKS[i]).then(() => selectMock(i)); return; }
   QUIZ_DATA = MOCKS[i];
   LEVEL_MODE = QUIZ_DATA.mode === "level";
