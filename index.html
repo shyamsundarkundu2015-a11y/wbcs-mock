@@ -4547,5 +4547,28 @@ body #result-screen .rx-item .rx-opts .rx-o.rx-oc{background:#bbf7d0!important;b
 body #result-screen .rx-item .rx-opts .rx-o.rx-ow{background:#fecaca!important;border-color:#b91c1c!important}
 body #result-screen .rx-item .rx-opts .rx-lbl{background:#1e3a8a!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 </style>
+<script id="mobile-back">
+// ফোনের Back বাটন: অ্যাপের ভিতরে এক ধাপ পিছনে যায়
+(function(){
+  const q = (s) => document.querySelector(s);
+  const open = (id) => { const e = document.getElementById(id); return e && !e.classList.contains('hidden'); };
+  const trap = () => { if (!history.state) history.pushState({ bk: 1 }, ''); };
+  addEventListener('click', trap, true);
+  function step(){
+    if (q('#cf-ov.on')) q('#cf-no').click();
+    else if (q('.rv')) q('.rv [data-close]').click();
+    else if (open('quiz-screen')) confirmBackToSelection();
+    else if (open('result-screen')) goToDifficultySelection();
+    else if (open('selection-screen')) showMockLibrary();
+    else if (open('mock-screen') && q('#lib-crumb [data-back]')) q('#lib-crumb [data-back]').click();
+    else return false;
+    return true;
+  }
+  addEventListener('popstate', () => {
+    if (q('#rk')) return; // র‍্যাঙ্ক তালিকা নিজেই বন্ধ হয়
+    if (step()) trap(); else history.back();
+  });
+})();
+</script>
 </body>
 </html>
