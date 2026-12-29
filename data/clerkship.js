@@ -35,6 +35,23 @@ const list = [
    "English": 3,
    "বাংলা": 3
   }
+ },
+ {
+  "group": "Clerkship",
+  "subject": "Full-Length",
+  "chapter": "",
+  "mode": "section",
+  "scope": "",
+  "id": "clrk2",
+  "stage": "Prelims",
+  "title": "WBPSC Clerkship Prelims Mock Test 2",
+  "exam": "PSC Clerkship Prelims",
+  "minutes": 90,
+  "counts": {
+   "gk": 40,
+   "math": 30,
+   "english": 30
+  }
  }
 ];
 const ids = list.map((m) => m.id);
