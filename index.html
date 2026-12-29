@@ -2808,7 +2808,7 @@ function applyQuizIdentity() {
   document.getElementById("meta-exam").textContent = exam;
   const levelMode = QUIZ_DATA.mode === "level";
   document.getElementById("meta-subject-label").textContent = levelMode ? "Scope:" : "Sections:";
-  document.getElementById("meta-subject").textContent = levelMode ? (QUIZ_DATA.scope || "—") : Object.values(QUIZ_DATA.questions).map((a) => a[0].subject).join(" · ");
+  document.getElementById("meta-subject").textContent = levelMode ? (QUIZ_DATA.scope || "—") : Object.values(QUIZ_DATA.questions).filter((a) => a.length).map((a) => a[0].subject).join(" · ");
   document.getElementById("meta-chapter").textContent = String(Object.values(QUIZ_DATA.questions).reduce((n, a) => n + a.length, 0));
 }
 applyQuizIdentity();
@@ -3419,7 +3419,7 @@ function renderSelection() {
   document.getElementById("sel-badge").textContent = MOCKS.length > 1 ? `${mockStage(m).toUpperCase()}${mockPath(m) && " · " + mockPath(m)} · MOCK ${mockNo(m)}` : (m.badge || "MOCK TEST");
   document.getElementById("sel-title").textContent = m.title || "Mock Test";
   document.getElementById("sel-exam").textContent = [m.exam, m.subject].filter(Boolean).join(" · ");
-  const secNames = LEVEL_MODE ? (m.scope || "") : Object.values(QUIZ_DATA.questions).map((a) => a[0].subject).join(" · ");
+  const secNames = LEVEL_MODE ? (m.scope || "") : Object.values(QUIZ_DATA.questions).filter((a) => a.length).map((a) => a[0].subject).join(" · ");
   document.getElementById("sel-pills").innerHTML =
     `<span class="sel-pill">📝 ${n} প্রশ্ন</span><span class="sel-pill">⏱ ${formatReadableDuration(computeExamSeconds(n))}</span><span class="sel-pill">🎯 ${n} নম্বর</span>` +
     (secNames ? `<span class="sel-pill">📚 ${libEsc(secNames)}</span>` : "");
